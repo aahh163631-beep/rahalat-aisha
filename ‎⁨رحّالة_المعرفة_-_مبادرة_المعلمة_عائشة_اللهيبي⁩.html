@@ -1,0 +1,440 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#7653b5">
+<meta property="og:title" content="رحّالة المعرفة - مبادرة المعلمة عائشة اللهيبي">
+<meta property="og:description" content="مغامرة معرفية تفاعلية لطالبات ابتدائية أبي عروة - بقيادة مديرة المدرسة: حياة العنقاوي">
+<title>رحّالة المعرفة</title>
+<style>
+:root{--p:#7653b5;--pink:#ef91b8;--teal:#54c4b7;--gold:#ffd16a;--ink:#33284a}
+*{box-sizing:border-box}body{margin:0;background:linear-gradient(135deg,#fff4f8,#f2efff 55%,#eafff9);font-family:Tahoma,Arial,sans-serif;color:var(--ink)}
+.wrap{max-width:900px;margin:auto;padding:16px}header{display:flex;justify-content:space-between;align-items:center;margin:8px 0 16px;gap:8px;flex-wrap:wrap}.brand{font-weight:bold;color:var(--p);font-size:1.1rem}.chip{background:white;border:1px solid #e9def6;padding:8px 12px;border-radius:30px;font-size:.85rem}
+.hero{position:relative;overflow:hidden;background:linear-gradient(120deg,#7653b5,#a477d0 60%,#ef9cbd);color:white;padding:30px 24px;border-radius:28px;box-shadow:0 14px 35px #7653b52b}.hero h1{font-size:clamp(2rem,8vw,3.7rem);margin:10px 0}.hero p{line-height:1.9;max-width:560px}.hero .art{position:absolute;left:18px;bottom:10px;font-size:clamp(3.5rem,13vw,7rem);opacity:.9}
+.id-card{background:rgba(255,255,255,0.95);color:var(--ink);border-radius:18px;padding:14px 18px;margin:14px 0 18px;box-shadow:0 8px 20px rgba(51,40,74,0.15);border-right:5px solid var(--gold);line-height:1.9;font-size:.95rem}
+.id-card strong{color:var(--p)}
+button{font:inherit;cursor:pointer;border:0}.primary,.secondary{padding:12px 19px;border-radius:14px;font-weight:bold}.primary{background:var(--gold);color:#59416f;box-shadow:0 4px 0 #d8a43e}.secondary{background:white;color:var(--p);border:1px solid #e5d8f3}.primary:active{transform:translateY(2px);box-shadow:none}
+section{margin-top:20px}.panel{background:white;border:1px solid #eee5f7;border-radius:22px;padding:18px;box-shadow:0 8px 22px #4e36730b}.head{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:12px;flex-wrap:wrap}.head h2{margin:0;font-size:1.3rem}.muted{color:#766b86;line-height:1.8;font-size:.92rem}
+.progress{height:10px;border-radius:20px;background:#eee8f6;overflow:hidden;margin-top:10px}.progress span{height:100%;display:block;background:linear-gradient(90deg,var(--pink),var(--teal));width:0;transition:.3s}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.station{background:white;border:2px solid transparent;border-radius:20px;padding:15px;text-align:right;min-height:145px;box-shadow:0 7px 18px #4e36730b;color:var(--ink);display:flex;flex-direction:column;gap:7px}.station:active{transform:scale(.99)}.station .emoji{font-size:2rem}.station small{color:#766b86;line-height:1.6}.station .state{margin-top:auto;font-size:.82rem;color:var(--p);font-weight:bold}.station.done{border-color:#85d8c5;background:#f2fffb}.station.locked{opacity:.5}
+.hidden{display:none!important}.question{border:1px solid #eee6f5;border-radius:17px;padding:14px;margin:13px 0;background:#fff}.qtitle{font-weight:bold;line-height:1.8;margin-bottom:10px}.options{display:grid;gap:8px}.option{background:#f7f3fc;border:2px solid transparent;padding:10px 12px;border-radius:12px;text-align:right;color:var(--ink)}.option.selected{border-color:#a987d2;background:#f2eaff}.option.right{border-color:#62c5a2;background:#eafff5}.option.wrong{border-color:#ec9bb2;background:#fff0f4}.result{padding:13px;border-radius:13px;background:#f4effb;margin:12px 0;line-height:1.8;font-weight:bold}.row{display:flex;gap:9px;flex-wrap:wrap;align-items:center}
+.name{width:100%;padding:13px;border:1px solid #dfd3ec;border-radius:12px;font:inherit;margin:8px 0}.treasure{text-align:center;background:linear-gradient(145deg,#fff9e8,#fff);border:2px solid #f1d58a}.treasure .chest{font-size:6rem;animation:bounce 1.3s infinite alternate}@keyframes bounce{to{transform:translateY(-9px) rotate(3deg)}}
+.cert{background:#fffdf6;border:8px double #d5b46a;border-radius:18px;padding:25px;text-align:center}.cert h2{color:var(--p);font-size:2rem}.certname{font-size:1.5rem;font-weight:bold;display:inline-block;border-bottom:1px dashed #bda76f;padding:10px 25px}
+table{width:100%;border-collapse:collapse;margin-top:14px;font-size:.9rem}th,td{border:1px solid #e9def6;padding:10px;text-align:right}th{background:#f4effb;color:var(--p)}tr:nth-child(even){background:#faf8fd}
+footer{text-align:center;color:#81758d;font-size:.8rem;line-height:1.8;padding:25px 8px}
+
+/* نوافذ الرسائل المخصصة البديلة لـ alert و prompt */
+.modal-backdrop{position:fixed;inset:0;background:rgba(51,40,74,0.45);display:flex;align-items:center;justify-content:center;padding:16px;z-index:9999}
+.modal-box{background:white;border:1px solid #eee5f7;border-radius:22px;padding:22px;max-width:380px;width:100%;box-shadow:0 16px 40px rgba(51,40,74,0.22);text-align:right}
+.modal-box h3{margin:0 0 10px;color:var(--p);font-size:1.15rem}
+.modal-box p{margin:0 0 14px;line-height:1.7;font-size:.95rem}
+
+@media(min-width:650px){.grid{grid-template-columns:repeat(3,1fr)}.hero{padding:42px}}@media(max-width:390px){.wrap{padding:11px}.grid{gap:8px}.station{padding:12px}.hero .art{opacity:.35}}
+@media print{body{background:white}.wrap>*:not(#certificate):not(#teacherPage){display:none!important}#certificate:not(.hidden),#teacherPage:not(.hidden){display:block!important}.no-print{display:none!important}.cert{margin:20px}}
+</style></head>
+<body><div class="wrap">
+<header>
+  <div class="brand">✦ رحّالة المعرفة</div>
+  <div class="row">
+    <span class="chip">مغامرة معرفية إلكترونية</span>
+    <button class="chip" style="color:var(--p);font-weight:bold" onclick="openTeacherLogin()">🔐 لوحة المعلمة</button>
+  </div>
+</header>
+
+<main id="home">
+ <div class="hero">
+   <div style="position:relative;z-index:1;max-width:620px">
+     <div>🌈 رحلة لجميع طالبات المدرسة</div>
+     <h1>رحّالة المعرفة</h1>
+     <p>خمس محطات مليئة بالأسئلة والتحديات. أكملي كل محطة، واجمعي النجوم، وافتحي صندوق كنز المعرفة!</p>
+     <div class="id-card">
+       <div>✨ <strong>مبادرة رحّالة المعرفة</strong></div>
+       <div>👩‍🏫 <strong>المعلمة:</strong> عائشة اللهيبي</div>
+       <div>🏫 <strong>المدرسة:</strong> ابتدائية أبي عروة</div>
+       <div>🌟 <strong>مديرة المدرسة:</strong> حياة العنقاوي</div>
+     </div>
+     <button class="primary" onclick="document.getElementById('map').scrollIntoView({behavior:'smooth'})">ابدئي المغامرة ✨</button>
+   </div>
+   <div class="art">🗺️🚀</div>
+ </div>
+ <section class="panel"><div class="head"><h2>خريطة إنجازك</h2><b id="progText">٠ / ٥ محطات</b></div><div class="muted">أكملي جميع الأسئلة في كل محطة لتفتحي المحطة التالية.</div><div class="progress"><span id="progBar"></span></div><div class="row" style="justify-content:space-between;margin-top:12px"><span>⭐ مجموع النجوم</span><b id="starCount">٠</b></div></section>
+ <section id="map"><div class="head"><h2>🧭 محطات الرحلة</h2><span class="muted">اختاري وابدئي</span></div><div class="grid" id="stations"></div></section>
+</main>
+
+<main id="stationPage" class="hidden">
+ <section class="panel"><div class="head"><button class="secondary" onclick="goHome()">← الخريطة</button><span class="chip" id="stationNo"></span></div><div style="font-size:2.8rem" id="stationEmoji"></div><h2 id="stationTitle"></h2><p class="muted" id="stationIntro"></p><div class="result">💡 أجيبي عن جميع الأسئلة، ثم اضغطي «تحقّق من إجاباتي» لمعرفة نتيجتك.</div><div id="questions"></div><div id="checkResult" class="result hidden" aria-live="polite"></div><div class="row"><button class="primary" id="checkBtn" onclick="checkAnswers()">تحقّق من إجاباتي ✓</button><button class="primary hidden" id="nextStationBtn" onclick="completeStation()">المحطة التالية ←</button><button class="secondary hidden" id="retryBtn" onclick="resetStation()">أعيدي المحاولة ↻</button></div></section>
+</main>
+
+<main id="treasurePage" class="hidden">
+ <section class="panel treasure">
+   <div class="chest">🎁</div>
+   <h2>وصلتِ إلى كنز المعرفة!</h2>
+   <p class="muted">يا لها من رحلة رائعة! لقد أتممتِ المحطات الخمس وأثبتِّ أن حب المعرفة هو أجمل كنز.</p>
+   <div style="font-size:1.5rem;margin:15px">🌟 <b id="treasureStars"></b> نجمة</div>
+   <div style="max-width:440px;margin:auto;text-align:right">
+     <label for="studentName"><b>اكتبي اسمك الثلاثي:</b></label>
+     <input id="studentName" class="name" placeholder="مثال: سارة محمد العتيبي">
+     <label for="studentGrade"><b>الصف الدراسي:</b></label>
+     <input id="studentGrade" class="name" placeholder="مثال: الرابع الابتدائي">
+   </div>
+   <button class="primary" id="saveCertBtn" style="margin-top:10px" onclick="makeCertificate()">تسجيل اسمي وفتح الشهادة 🎓</button>
+ </section>
+</main>
+
+<main id="certificate" class="hidden">
+ <section class="cert">
+   <div style="font-size:3rem">🏅🌟</div>
+   <b style="color:#a17a35">شهادة إنجاز</b>
+   <h2>رحّالة المعرفة</h2>
+   <p>تُمنح هذه الشهادة للطالبة</p>
+   <div class="certname" id="certName"></div>
+   <p id="certGradeText" style="color:#6d5f82;font-weight:bold;margin-top:8px"></p>
+   <p>لإتمامها محطات الرحلة المعرفية واجتيازها التحديات بروح من الفضول والتعلّم والإبداع.</p>
+   <p>⭐ نجوم المعرفة: <b id="certStars"></b></p>
+   <p style="margin-top:28px">مبادرة المعلمة عائشة اللهيبي</p>
+   <p>ابتدائية أبي عروة</p>
+   <p>مديرة المدرسة: حياة العنقاوي</p>
+ </section>
+ <div class="row no-print" style="justify-content:center;margin-top:14px">
+   <button class="primary" onclick="window.print()">طباعة / حفظ الشهادة 🖨️</button>
+   <button class="secondary" onclick="goHome()">العودة للخريطة</button>
+ </div>
+</main>
+
+<main id="teacherPage" class="hidden">
+ <section class="panel">
+   <div class="head no-print">
+     <h2>📋 سجل الطالبات المشاركات</h2>
+     <button class="secondary" onclick="goHome()">← العودة للواجهة</button>
+   </div>
+   <p class="muted">مبادرة رحّالة المعرفة · المعلمة عائشة اللهيبي · ابتدائية أبي عروة</p>
+   <div class="row no-print" style="margin:12px 0">
+     <input id="searchBox" class="name" style="margin:0;flex:1;min-width:200px" placeholder="ابحثي باسم الطالبة أو الصف..." oninput="renderRecords()">
+     <button class="primary" onclick="window.print()">طباعة القائمة 🖨️</button>
+     <button class="secondary" onclick="exportCSV()">تصدير Excel 📥</button>
+   </div>
+   <div id="recordsStatus" class="muted"></div>
+   <div style="overflow-x:auto">
+     <table>
+       <thead>
+         <tr><th>م</th><th>اسم الطالبة</th><th>الصف</th><th>النجوم</th><th>تاريخ الإنجاز</th></tr>
+       </thead>
+       <tbody id="recordsBody"></tbody>
+     </table>
+   </div>
+ </section>
+</main>
+
+<footer class="no-print">رحّالة المعرفة · مبادرة المعلمة عائشة اللهيبي · ابتدائية أبي عروة</footer>
+</div>
+
+<!-- نافذة تنبيه مخصصة -->
+<div id="msgModal" class="modal-backdrop hidden no-print" role="dialog" aria-modal="true">
+  <div class="modal-box">
+    <h3 id="msgTitle">تنبيه</h3>
+    <p id="msgText"></p>
+    <div class="row" style="justify-content:flex-end">
+      <button class="primary" onclick="closeMsgModal()">حسناً</button>
+    </div>
+  </div>
+</div>
+
+<!-- نافذة الرمز السري للمعلمة -->
+<div id="pinModal" class="modal-backdrop hidden no-print" role="dialog" aria-modal="true">
+  <div class="modal-box">
+    <h3>🔐 دخول المعلمة</h3>
+    <p class="muted">أدخلي الرمز السري للمعلمة للاطلاع على سجل الطالبات:</p>
+    <input id="pinInput" type="password" inputmode="numeric" class="name" placeholder="••••" onkeydown="if(event.key==='Enter')submitTeacherPin()">
+    <div id="pinError" style="color:#d94862;font-size:.85rem;margin-bottom:10px" class="hidden">الرمز السري غير صحيح.</div>
+    <div class="row" style="justify-content:flex-end">
+      <button class="secondary" onclick="closePinModal()">إلغاء</button>
+      <button class="primary" onclick="submitTeacherPin()">دخول</button>
+    </div>
+  </div>
+</div>
+
+<script type="module">
+import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
+import { getAuth, signInAnonymously, signInWithCustomToken, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
+import { getFirestore, collection, addDoc, onSnapshot } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
+
+const TEACHER_PIN = "2026";
+const appId = typeof __app_id !== 'undefined' ? __app_id : 'rahalat-aisha-app';
+const firebaseConfig = typeof __firebase_config !== 'undefined' ? JSON.parse(__firebase_config) : null;
+
+let app = null;
+let db = null;
+let auth = null;
+let currentUser = null;
+let unsubscribeRecords = null;
+
+// تهيئة Firebase والمصادقة قبل أي عملية تخزين أو قراءة
+async function initFirebase() {
+  if (!firebaseConfig) return;
+  try {
+    app = initializeApp(firebaseConfig);
+    db = getFirestore(app);
+    auth = getAuth(app);
+
+    if (typeof __initial_auth_token !== 'undefined' && __initial_auth_token) {
+      await signInWithCustomToken(auth, __initial_auth_token);
+    } else {
+      await signInAnonymously(auth);
+    }
+
+    onAuthStateChanged(auth, (user) => {
+      currentUser = user;
+      if (user) {
+        listenToStudentRecords();
+      }
+    });
+  } catch (err) {
+    console.error("Firebase initialization error:", err);
+  }
+}
+
+const data=[
+{t:"واحة اللغة",e:"📚",d:"اكتشفي جمال اللغة العربية ومفرداتها.",q:[
+["ما جمع كلمة «كتاب»؟",["كتابات","كتب","كاتب"],1],
+["أي الكلمات تبدأ بهمزة قطع؟",["ابنة","استخرج","أحمد"],2],
+["ما ضد كلمة «الشجاعة»؟",["الكرم","الجبن","الصدق"],1],
+["ما نوع الجملة «أشرقت الشمس»؟",["اسمية","فعلية","استفهامية"],1]]},
+{t:"مختبر الاكتشاف",e:"🔬",d:"أسئلة ممتعة عن الطبيعة والعلوم.",q:[
+["أي جزء من النبات يمتص الماء من التربة؟",["الجذر","الزهرة","الثمرة"],0],
+["ماذا يسمى الماء عندما يتجمد؟",["بخارًا","جليدًا","مطرًا"],1],
+["أي الكائنات التالية يصنع غذاءه بنفسه؟",["النبات","القطة","السمكة"],0],
+["ما الكوكب الذي نعيش عليه؟",["المريخ","الأرض","زحل"],1]]},
+{t:"مملكة الأرقام",e:"🔢",d:"فكّري جيدًا وحلّي التحديات الرياضية.",q:[
+["كم ناتج ٨ × ٧؟",["٥٤","٥٦","٦٤"],1],
+["ما العدد التالي: ٢، ٤، ٦، ٨، ...؟",["٩","١٠","١٢"],1],
+["ما نصف العدد ٣٦؟",["١٦","١٨","٢٠"],1],
+["كم ضلعًا للمربع؟",["٣","٤","٥"],1]]},
+{t:"حول العالم",e:"🌍",d:"جولة بين البلدان والمعالم والمعلومات.",q:[
+["ما عاصمة المملكة العربية السعودية؟",["جدة","الرياض","مكة المكرمة"],1],
+["في أي قارة تقع المملكة العربية السعودية؟",["آسيا","أفريقيا","أوروبا"],0],
+["ما اسم البحر الذي يقع غرب المملكة؟",["بحر العرب","البحر الأحمر","البحر المتوسط"],1],
+["ما اللغة الرسمية في المملكة العربية السعودية؟",["العربية","الإنجليزية","الفرنسية"],0]]},
+{t:"المستقبل الرقمي",e:"🤖",d:"تعرّفي على التقنية والاستخدام الآمن.",q:[
+["ماذا تفعلين إذا وصلك رابط من مصدر مجهول؟",["أفتحه فورًا","أرسله للجميع","لا أفتحه وأسأل شخصًا موثوقًا"],2],
+["ما المقصود بالذكاء الاصطناعي؟",["تقنيات تنفذ مهام تتطلب عادةً ذكاءً بشريًا","نوع من الطعام","لعبة ورقية"],0],
+["أي كلمة مرور أقوى؟",["123456","اسم الطالبة فقط","مزيج من حروف وأرقام ورموز"],2],
+["هل نشارك كلمة المرور مع الآخرين؟",["نعم دائمًا","لا، نحافظ عليها سرية","ننشرها"],1]]}
+];
+
+let unlocked=0,done=new Set(),stars=0,current=0,lastScore=0,allRecords=[];
+const ar=n=>String(n).replace(/\d/g,d=>"٠١٢٣٤٥٦٧٨٩"[d]);
+
+function showMessage(text, title = "تنبيه") {
+  document.getElementById("msgTitle").textContent = title;
+  document.getElementById("msgText").textContent = text;
+  document.getElementById("msgModal").classList.remove("hidden");
+}
+
+window.closeMsgModal = function() {
+  document.getElementById("msgModal").classList.add("hidden");
+};
+
+function show(id){
+  ["home","stationPage","treasurePage","certificate","teacherPage"].forEach(x=>document.getElementById(x).classList.toggle("hidden",x!==id));
+  window.scrollTo(0,0);
+}
+
+function renderMap(){
+  document.getElementById("stations").innerHTML=data.map((s,i)=>`<button class="station ${done.has(i)?"done":i>unlocked?"locked":""}" ${i>unlocked?"disabled":""} onclick="openStation(${i})"><span class="emoji">${s.e}</span><b>${s.t}</b><small>${s.d}</small><span class="state">${done.has(i)?"✓ أُنجزت":i>unlocked?"🔒 أكملي المحطة السابقة":"ابدئي التحدي ←"}</span></button>`).join("");
+  document.getElementById("progText").textContent=ar(done.size)+" / ٥ محطات";
+  document.getElementById("progBar").style.width=(done.size/5*100)+"%";
+  document.getElementById("starCount").textContent=ar(stars);
+}
+
+window.goHome = function(){
+  renderMap();
+  show("home");
+};
+
+window.openStation = function(i){
+  current=i;
+  show("stationPage");
+  let s=data[i];
+  document.getElementById("stationNo").textContent="المحطة "+ar(i+1)+" من ٥";
+  document.getElementById("stationEmoji").textContent=s.e;
+  document.getElementById("stationTitle").textContent=s.t;
+  document.getElementById("stationIntro").textContent=s.d;
+  document.getElementById("checkResult").classList.add("hidden");
+  document.getElementById("checkBtn").classList.remove("hidden");
+  document.getElementById("nextStationBtn").classList.add("hidden");
+  document.getElementById("retryBtn").classList.add("hidden");
+  document.getElementById("questions").innerHTML=s.q.map((q,j)=>`<div class="question" data-q="${j}"><div class="qtitle">${ar(j+1)}. ${q[0]}</div><div class="options">${q[1].map((a,k)=>`<button class="option" data-choice="${k}" onclick="selectOption(this)">${["أ","ب","ج"][k]}. ${a}</button>`).join("")}</div></div>`).join("");
+};
+
+window.selectOption = function(btn){
+  let group=btn.parentElement;
+  group.querySelectorAll("button").forEach(b=>b.classList.remove("selected"));
+  btn.classList.add("selected");
+};
+
+window.checkAnswers = function(){
+  let qs=[...document.querySelectorAll(".question")],unanswered=qs.filter(q=>!q.querySelector(".selected"));
+  if(unanswered.length){
+    document.getElementById("checkResult").textContent="🌷 بقيت أسئلة دون إجابة. أكملي جميع الأسئلة أولًا.";
+    document.getElementById("checkResult").classList.remove("hidden");
+    return;
+  }
+  let score=0;
+  qs.forEach((box,i)=>{
+    let correct=data[current].q[i][2],chosen=Number(box.querySelector(".selected").dataset.choice);
+    box.querySelectorAll(".option").forEach((b,k)=>{
+      b.disabled=true;
+      if(k===correct)b.classList.add("right");
+      else if(k===chosen)b.classList.add("wrong");
+    });
+    if(chosen===correct)score++;
+  });
+  lastScore=score;
+  stars+=score;
+  document.getElementById("starCount").textContent=ar(stars);
+  let result=document.getElementById("checkResult");
+  result.classList.remove("hidden");
+  if(score===qs.length){
+    result.textContent=`🎉 ممتاز! إجاباتك كلها صحيحة (${ar(score)} من ${ar(qs.length)}). حصلتِ على ${ar(score)} نجوم! افتحي المحطة التالية.`;
+    document.getElementById("nextStationBtn").classList.remove("hidden");
+  }else{
+    result.textContent=`👏 نتيجتك ${ar(score)} من ${ar(qs.length)}. راجعي الإجابات المظللة، ثم أعيدي المحاولة لتحصلي على نجوم المحطة كاملة.`;
+    document.getElementById("retryBtn").classList.remove("hidden");
+  }
+  document.getElementById("checkBtn").classList.add("hidden");
+};
+
+window.resetStation = function(){
+  stars-=lastScore;
+  document.getElementById("starCount").textContent=ar(stars);
+  openStation(current);
+};
+
+window.completeStation = function(){
+  done.add(current);
+  if(done.size===5){
+    document.getElementById("treasureStars").textContent=ar(stars);
+    show("treasurePage");
+  }else{
+    unlocked=Math.max(unlocked,current+1);
+    goHome();
+  }
+};
+
+// الاستماع الفوري لسجلات الطالبات من Firestore
+function listenToStudentRecords() {
+  if (!db || !currentUser) return;
+  if (unsubscribeRecords) unsubscribeRecords();
+
+  const recordsCol = collection(db, 'artifacts', appId, 'public', 'data', 'student_records');
+  unsubscribeRecords = onSnapshot(recordsCol, (snapshot) => {
+    const list = [];
+    snapshot.forEach((docSnap) => {
+      list.push({ id: docSnap.id, ...docSnap.data() });
+    });
+    // ترتيب السجلات حسب وقت التسجيل تصاعدياً في الذاكرة
+    list.sort((a, b) => (a.createdAt || 0) - (b.createdAt || 0));
+    allRecords = list;
+    if (!document.getElementById("teacherPage").classList.contains("hidden")) {
+      renderRecords();
+    }
+  }, (error) => {
+    console.error("Error fetching records:", error);
+  });
+}
+
+// حفظ سجل الطالبة في Firestore
+async function saveStudentRecord(name, grade, score){
+  const entry = {
+    name,
+    grade,
+    stars: score,
+    date: new Date().toLocaleDateString("ar-SA"),
+    createdAt: Date.now()
+  };
+
+  if (!db || !currentUser) {
+    allRecords.push(entry);
+    return;
+  }
+
+  try {
+    const recordsCol = collection(db, 'artifacts', appId, 'public', 'data', 'student_records');
+    await addDoc(recordsCol, entry);
+  } catch (e) {
+    console.error("Error saving student record:", e);
+    allRecords.push(entry);
+  }
+}
+
+window.makeCertificate = async function(){
+  let n = document.getElementById("studentName").value.trim();
+  let g = document.getElementById("studentGrade").value.trim() || "غير محدد";
+  if(!n){
+    showMessage("فضلاً اكتبي اسمك الثلاثي أولاً 🌷");
+    return;
+  }
+  const btn = document.getElementById("saveCertBtn");
+  btn.disabled = true;
+  btn.textContent = "جاري حفظ البيانات...";
+
+  await saveStudentRecord(n, g, stars);
+
+  btn.disabled = false;
+  btn.textContent = "تسجيل اسمي وفتح الشهادة 🎓";
+
+  document.getElementById("certName").textContent = n;
+  document.getElementById("certGradeText").textContent = g !== "غير محدد" ? "الصف: " + g : "";
+  document.getElementById("certStars").textContent = ar(stars);
+  show("certificate");
+};
+
+window.openTeacherLogin = function(){
+  const input = document.getElementById("pinInput");
+  input.value = "";
+  document.getElementById("pinError").classList.add("hidden");
+  document.getElementById("pinModal").classList.remove("hidden");
+  setTimeout(() => input.focus(), 50);
+};
+
+window.closePinModal = function(){
+  document.getElementById("pinModal").classList.add("hidden");
+};
+
+window.submitTeacherPin = function(){
+  let pin = document.getElementById("pinInput").value.trim();
+  if(pin !== TEACHER_PIN){
+    document.getElementById("pinError").classList.remove("hidden");
+    return;
+  }
+  closePinModal();
+  show("teacherPage");
+  renderRecords();
+};
+
+window.renderRecords = function(){
+  let q = document.getElementById("searchBox").value.trim().toLowerCase();
+  let filtered = allRecords.filter(r => (r.name||"").toLowerCase().includes(q) || (r.grade||"").toLowerCase().includes(q));
+  document.getElementById("recordsStatus").textContent = `إجمالي الطالبات المسجلات: ${ar(filtered.length)} طالبة`;
+  document.getElementById("recordsBody").innerHTML = filtered.length ? filtered.map((r, i) => `
+    <tr>
+      <td>${ar(i+1)}</td>
+      <td><b>${r.name}</b></td>
+      <td>${r.grade || "-"}</td>
+      <td>⭐ ${ar(r.stars)}</td>
+      <td>${r.date || "-"}</td>
+    </tr>
+  `).join("") : `<tr><td colspan="5" style="text-align:center">لا توجد بيانات مسجلة حتى الآن.</td></tr>`;
+};
+
+window.exportCSV = function(){
+  let csv = "\uFEFFم,اسم الطالبة,الصف,النجوم,التاريخ\n" + allRecords.map((r,i)=>`${i+1},"${r.name}","${r.grade||""}",${r.stars},"${r.date||""}"`).join("\n");
+  let a = document.createElement("a");
+  a.href = URL.createObjectURL(new Blob([csv], {type:"text/csv;charset=utf-8"}));
+  a.download = "سجل_طالبات_رحالة_المعرفة.csv";
+  a.click();
+};
+
+renderMap();
+initFirebase();
+</script></body></html>
